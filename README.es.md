@@ -1,0 +1,14 @@
+# PADAM Shield Lite (`padam-shield-mcp`)
+
+### Escáner ligero sin estado para configuraciones MCP, prompts y SRI web (`Apache-2.0`)
+
+**Idiomas:** [English](README.md) · [Русский](README.ru.md) · **Español** · [中文](README.zh.md)
+
+**`padam-shield-mcp`** es la puerta de entrada ligera bajo licencia **`Apache-2.0`** para **Docker Desktop MCP Toolkit** y pipelines corporativos de **CODE Eternal LLC** (Nuevo México, `#0008138873`):
+
+- `scan_mcp_config`: auditoría estática de `mcp.json` (claves expuestas, `<IMPORTANT>`, `http://` inseguro, Unicode oculto).
+- `scan_prompt_text`: detección de inyecciones y caracteres Bidi/`U+E00xx`.
+- `scan_web_snippet`: comprobación **PCI DSS 4.0.1 SRI** en etiquetas `<script>`.
+- `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (`AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
+
+Licencia: [`LICENSE` (Apache-2.0)](./LICENSE) · Escáner web gratuito: [`https://aifa.works/shield`](https://aifa.works/shield).
