@@ -32,8 +32,12 @@ TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "config_json": {
                     "type": "string",
-                    "description": "Raw JSON string of an mcp.json or Claude/Cursor MCP configuration.",
-                }
+                    "description": "Raw JSON string of an mcp.json or Claude/Cursor/VS Code/Zed MCP configuration.",
+                },
+                "sarif": {
+                    "type": "boolean",
+                    "description": "When true, includes a SARIF 2.1.0 report block for CI security gates.",
+                },
             },
             "required": ["config_json"],
             "additionalProperties": False,
@@ -87,7 +91,11 @@ TOOLS: list[dict[str, Any]] = [
                 "html_snippet": {
                     "type": "string",
                     "description": "HTML fragment or list of <script> tags to inspect for SRI/TLS hygiene.",
-                }
+                },
+                "sarif": {
+                    "type": "boolean",
+                    "description": "When true, includes a SARIF 2.1.0 report block for CI security gates.",
+                },
             },
             "required": ["html_snippet"],
             "additionalProperties": False,
@@ -128,14 +136,14 @@ TOOLS: list[dict[str, Any]] = [
 
 def _handle_tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
     if name == "scan_mcp_config":
-        result = scan_mcp_config(str(args.get("config_json", "")))
+        result = scan_mcp_config(str(args.get("config_json", "")), sarif=bool(args.get("sarif", False)))
     elif name == "scan_prompt_text":
         result = scan_prompt_text(
             str(args.get("text", "")),
             str(args.get("source_label") or "external_text"),
         )
     elif name == "scan_web_snippet":
-        result = scan_web_snippet(str(args.get("html_snippet", "")))
+        result = scan_web_snippet(str(args.get("html_snippet", "")), sarif=bool(args.get("sarif", False)))
     elif name == "upgrade_ecosystem_info":
         result = upgrade_ecosystem_info()
     else:

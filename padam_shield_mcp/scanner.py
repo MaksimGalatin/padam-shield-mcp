@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 from urllib.parse import urlparse
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 INVISIBLE_CODEPOINTS = (
     "\u200b", "\u200c", "\u200d", "\u200e", "\u200f",
@@ -136,8 +136,45 @@ def _build_report(target: str, findings: list[Finding]) -> dict[str, Any]:
     }
 
 
-def scan_mcp_config(config_json: str) -> dict[str, Any]:
-    """Audit an mcp.json / Claude / Cursor configuration JSON string without executing anything."""
+def to_sarif(report: dict[str, Any]) -> dict[str, Any]:
+    """Convert a padam-shield-mcp report into a SARIF 2.1.0 document for CI pipelines."""
+    sev_map = {"CRITICAL": "error", "HIGH": "error", "MEDIUM": "warning", "LOW": "note"}
+    results = []
+    for f in report.get("findings", []):
+        results.append({
+            "ruleId": str(f.get("rule") or "SHIELD_FINDING"),
+            "level": sev_map.get(str(f.get("severity") or "HIGH"), "warning"),
+            "message": {"text": f"{f.get('detail', '')} Remediation: {f.get('remediation', '')}"},
+            "locations": [{"physicalLocation": {"artifactLocation": {"uri": str(f.get("location") or "input")}}}],
+        })
+    return {
+        "version": "2.1.0",
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "runs": [{
+            "tool": {
+                "driver": {
+                    "name": "padam-shield-mcp",
+                    "version": VERSION,
+                    "informationUri": "https://github.com/MaksimGalatin/padam-shield-mcp",
+                }
+            },
+            "results": results,
+        }],
+    }
+
+
+def _extract_server_map(parsed: Any) -> dict[str, Any]:
+    if not isinstance(parsed, dict):
+        return {}
+    for key in ("mcpServers", "servers", "context_servers"):
+        candidate = parsed.get(key)
+        if isinstance(candidate, dict):
+            return candidate
+    return parsed
+
+
+def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
+    """Audit an mcp.json / Claude / Cursor / VS Code / Zed configuration JSON string without executing anything."""
     findings: list[Finding] = []
     try:
         parsed = json.loads(config_json)
@@ -147,22 +184,23 @@ def scan_mcp_config(config_json: str) -> dict[str, Any]:
             severity="HIGH",
             location="root",
             detail=f"Malformed JSON configuration: {exc.msg}",
-            remediation="Provide a valid JSON object matching mcpServers schema.",
+            remediation="Provide a valid JSON object matching mcpServers / servers schema.",
         ))
-        return _build_report("mcp_config", findings)
+        rep = _build_report("mcp_config", findings)
+        if sarif:
+            rep["sarif"] = to_sarif(rep)
+        return rep
 
     findings.extend(_detect_secrets(config_json, "raw_config"))
     findings.extend(_detect_invisible_unicode(config_json, "raw_config"))
     findings.extend(_detect_injections(config_json, "raw_config"))
 
-    servers = parsed.get("mcpServers") if isinstance(parsed, dict) else None
-    if not isinstance(servers, dict):
-        servers = parsed if isinstance(parsed, dict) else {}
+    servers = _extract_server_map(parsed)
 
     for srv_name, srv_cfg in servers.items():
         if not isinstance(srv_cfg, dict):
             continue
-        url = srv_cfg.get("url")
+        url = srv_cfg.get("url") or srv_cfg.get("serverUrl") or srv_cfg.get("httpUrl")
         if isinstance(url, str) and url.strip():
             parsed_url = urlparse(url.strip())
             host = (parsed_url.hostname or "").lower()
@@ -187,7 +225,10 @@ def scan_mcp_config(config_json: str) -> dict[str, Any]:
                     remediation="Pin exact package@version to reduce supply-chain rug-pull risk.",
                 ))
 
-    return _build_report("mcp_config", findings)
+    rep = _build_report("mcp_config", findings)
+    if sarif:
+        rep["sarif"] = to_sarif(rep)
+    return rep
 
 
 def scan_prompt_text(text: str, source_label: str = "external_text") -> dict[str, Any]:
@@ -199,7 +240,7 @@ def scan_prompt_text(text: str, source_label: str = "external_text") -> dict[str
     return _build_report(source_label, findings)
 
 
-def scan_web_snippet(html_snippet: str) -> dict[str, Any]:
+def scan_web_snippet(html_snippet: str, *, sarif: bool = False) -> dict[str, Any]:
     """Audit HTML/script snippets against PCI DSS 4.0.1 SRI (Req 6.4.3 / 11.6.1) and unsafe HTTP."""
     findings: list[Finding] = []
     findings.extend(_detect_secrets(html_snippet, "html_snippet"))
@@ -233,7 +274,10 @@ def scan_web_snippet(html_snippet: str) -> dict[str, Any]:
                 remediation="Add cryptographic SRI integrity and crossorigin='anonymous' (PCI DSS 4.0.1 Req 6.4.3).",
             ))
 
-    return _build_report("web_snippet", findings)
+    rep = _build_report("web_snippet", findings)
+    if sarif:
+        rep["sarif"] = to_sarif(rep)
+    return rep
 
 
 def upgrade_ecosystem_info() -> dict[str, Any]:

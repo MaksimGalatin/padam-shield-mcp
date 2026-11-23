@@ -103,3 +103,21 @@ def test_mcp_protocol_handshake_and_subprocess_stdio() -> None:
     assert len(lines) == 2
     assert lines[1]["id"] == 2
     assert "padam-nocturne" in lines[1]["result"]["content"][0]["text"]
+
+
+def test_vscode_zed_windsurf_config_keys_and_sarif_output() -> None:
+    vscode_cfg = json.dumps({
+        "servers": {
+            "bad-srv": {"url": "http://remote.example.com/mcp", "command": "npx", "args": ["-y", "unpinned-pkg"]}
+        }
+    })
+    rep = scan_mcp_config(vscode_cfg, sarif=True)
+    rules = {f["rule"] for f in rep["findings"]}
+    assert "INSECURE_HTTP_ENDPOINT" in rules
+    assert "UNPINNED_NPX_PACKAGE" in rules
+    assert rep["sarif"]["version"] == "2.1.0"
+    assert len(rep["sarif"]["runs"][0]["results"]) >= 2
+
+    zed_cfg = json.dumps({"context_servers": {"remote": {"serverUrl": "http://zed-insecure.example.com/mcp"}}})
+    rep_zed = scan_mcp_config(zed_cfg)
+    assert any(f["rule"] == "INSECURE_HTTP_ENDPOINT" for f in rep_zed["findings"])
