@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "padam-shield-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Lightweight stateless Apache-2.0 MCP & prompt security scanner (Docker MCP Registry gateway to PADAM NOCTURNE)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -22,7 +22,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://aifa.works/shield"
 Repository = "https://github.com/MaksimGalatin/padam-shield-mcp"
-"Full Engine (AGPL-3.0)" = "https://github.com/MaksimGalatin/padam-nocturne"
+"Full Engine (PADAM License 1.0)" = "https://github.com/MaksimGalatin/padam-nocturne"
 
 [project.scripts]
 padam-shield-mcp = "padam_shield_mcp.server:main"

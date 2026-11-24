@@ -9,6 +9,6 @@
 - `scan_mcp_config`：检测 `mcp.json` 明文密钥、`http://` 明文端点、`npx -y` 未固定版本及工具投毒标记；
 - `scan_prompt_text`：检测不可见 Unicode 标签（`U+E00xx`）、Bidi 字符与提示词注入；
 - `scan_web_snippet`：按 **PCI DSS 4.0.1 Req 6.4.3 / 11.6.1** 检查第三方脚本缺失的 SRI 哈希；
-- `upgrade_ecosystem_info`：说明如何升级至完整本地记忆引擎 [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne)（`AGPL-3.0-only` + Commercial MSA）与云端 [`aifa-memory-mcp`](https://aifa.works/mcp)。
+- `upgrade_ecosystem_info`：说明如何升级至完整本地记忆引擎 [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne)（PADAM 许可证 1.0，源码可见，自 0.8.0 起；0.7.2 及更早版本仍为 `AGPL-3.0-only`；+ Commercial MSA）与云端 [`aifa-memory-mcp`](https://aifa.works/mcp)。
 
 开源许可：[`LICENSE`（Apache-2.0）](./LICENSE) · 浏览器免费扫描器：[`https://aifa.works/shield`](https://aifa.works/shield)。

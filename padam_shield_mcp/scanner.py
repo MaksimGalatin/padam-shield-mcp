@@ -8,7 +8,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 from urllib.parse import urlparse
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 
 INVISIBLE_CODEPOINTS = (
     "\u200b", "\u200c", "\u200d", "\u200e", "\u200f",
@@ -294,7 +294,7 @@ def upgrade_ecosystem_info() -> dict[str, Any]:
             },
             {
                 "name": "padam-nocturne (Full Sovereign Engine + PADAM Studio + Android APK)",
-                "license": "AGPL-3.0-only (Core & Studio) + Apache-2.0 (CI Action) + Commercial MSA",
+                "license": "PADAM License 1.0 (source-available, LicenseRef-PADAM-1.0) for 0.8.0+; releases <=0.7.2 remain AGPL-3.0-only; Apache-2.0 (CI Action); Commercial MSA",
                 "scope": "Persistent local SQLite memory, NOCTURNE consolidation, 4-Ring Agentic Shield, 1-Agent Multi-Session graph, LAN QR sync, Arweave/Solana L3 anchoring.",
                 "repo": "https://github.com/MaksimGalatin/padam-nocturne",
                 "web": "https://aifa.works/shield",

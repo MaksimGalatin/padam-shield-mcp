@@ -30,7 +30,7 @@
 | `scan_mcp_config` | Audits any `mcp.json` / Claude / Cursor JSON config | Plaintext API keys (`sk-`, `ghp_`, `AKIA`, `amcp_`, PEM), `<IMPORTANT>` tool poisoning, non-localhost `http://`, hidden Unicode, unpinned `npx -y` |
 | `scan_prompt_text` | Audits untrusted pages, emails, PR comments before LLM ingestion | Unicode Tag smuggling (`U+E00xx`), Bidi/Trojan-Source overrides, instruction overrides, exfiltration hints |
 | `scan_web_snippet` | Audits HTML / third-party `<script>` tags | Missing cryptographic SRI (`integrity="sha384-..."` for **PCI DSS 4.0.1 Req 6.4.3 / 11.6.1**), plaintext `http://` scripts |
-| `upgrade_ecosystem_info` | Explains capabilities & exact licensing across CODE Eternal servers | Boundaries between Apache-2.0 Lite, AGPL-3.0 Full Engine, and MIT/Hosted Cloud MCP |
+| `upgrade_ecosystem_info` | Explains capabilities & exact licensing across CODE Eternal servers | Boundaries between Apache-2.0 Lite, the PADAM License 1.0 Full Engine, and MIT/Hosted Cloud MCP |
 
 ---
 
@@ -39,8 +39,8 @@
 | Product | License | Role | Link |
 |---|---|---|---|
 | **PADAM Shield Lite** (`padam-shield-mcp`) | **`Apache-2.0`** | Lightweight stateless Docker/stdio MCP scanner (this repo) | [`MaksimGalatin/padam-shield-mcp`](https://github.com/MaksimGalatin/padam-shield-mcp) |
-| **PADAM NOCTURNE + Studio + Android** (`padam-nocturne`) | **`AGPL-3.0-only`** (+ `Apache-2.0` CI Action + **Commercial MSA**) | Full local SQLite AI memory, 4-Ring Agentic Shield (`214/214`), 1-Agent Multi-Session graph, Desktop Studio (Win/macOS/Linux), signed Android APK + LAN QR AES-256-GCM sync, Arweave/Solana/Bitcoin OTS | [`MaksimGalatin/padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) |
-| **AIfa Memory MCP** (`aifa-memory-mcp`) | **`MIT`** (specs/conformance) + Platform Terms | Hosted Streamable HTTP MCP (`https://aifa.works/api/mcp`) with 17 tools (`memory_wake_up`, GDPR `memory_forget`) | [`MaksimGalatin/aifa-memory-mcp`](https://github.com/MaksimGalatin/aifa-memory-mcp) |
+| **PADAM NOCTURNE + Studio + Android** (`padam-nocturne`) | **PADAM License 1.0** (`LicenseRef-PADAM-1.0`, source-available, 0.8.0+; `<=0.7.2` remain `AGPL-3.0-only`) (+ `Apache-2.0` CI Action + **Commercial MSA**) | Full local SQLite AI memory, 4-Ring Agentic Shield (`214/214`), 1-Agent Multi-Session graph, Desktop Studio (Win/macOS/Linux), signed Android APK + LAN QR AES-256-GCM sync, Arweave/Solana/Bitcoin OTS | [`MaksimGalatin/padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) |
+| **AIfa Memory MCP** (`aifa-memory-mcp`) | **`MIT`** (specs/conformance) + Platform Terms | Hosted Streamable HTTP MCP (`https://aifa.works/api/mcp`) with 19 tools (v2.3.0) (`memory_wake_up`, GDPR `memory_forget`) | [`MaksimGalatin/aifa-memory-mcp`](https://github.com/MaksimGalatin/aifa-memory-mcp) |
 | **Browser Express Scanner** | Free Web Tool | 100% client-side `mcp.json` & SRI audit in your browser | [`aifa.works/shield`](https://aifa.works/shield) |
 
 ---
@@ -74,4 +74,4 @@ padam-shield-mcp
 ## License
 
 Licensed under the [**Apache License, Version 2.0**](./LICENSE).  
-Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) remain independently licensed under `AGPL-3.0-only` + Commercial MSA.
+Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) are licensed separately under the source-available PADAM License 1.0 (`LicenseRef-PADAM-1.0`, from 0.8.0; releases up to 0.7.2 remain `AGPL-3.0-only`) + Commercial MSA.

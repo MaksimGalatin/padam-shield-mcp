@@ -9,6 +9,6 @@
 - `scan_mcp_config`: auditoría estática de `mcp.json` (claves expuestas, `<IMPORTANT>`, `http://` inseguro, Unicode oculto).
 - `scan_prompt_text`: detección de inyecciones y caracteres Bidi/`U+E00xx`.
 - `scan_web_snippet`: comprobación **PCI DSS 4.0.1 SRI** en etiquetas `<script>`.
-- `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (`AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
+- `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (Licencia PADAM 1.0, código visible, desde 0.8.0; hasta 0.7.2 `AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
 
 Licencia: [`LICENSE` (Apache-2.0)](./LICENSE) · Escáner web gratuito: [`https://aifa.works/shield`](https://aifa.works/shield).
