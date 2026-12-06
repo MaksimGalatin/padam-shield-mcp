@@ -19,6 +19,16 @@ SERVER_INFO = {
     "version": VERSION,
 }
 
+DEFAULT_PROTOCOL_VERSION = "2024-11-05"
+SUPPORTED_PROTOCOL_VERSIONS = frozenset({
+    "2024-11-05",
+    "2025-03-26",
+    "2025-06-18",
+    "2025-11-25",
+})
+MAX_MESSAGE_BYTES = 1024 * 1024  # 1 МиБ — предел входного сообщения без исчерпания памяти
+MAX_HEADER_LINES = 32
+
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "scan_mcp_config",
@@ -111,7 +121,7 @@ TOOLS: list[dict[str, Any]] = [
         "name": "upgrade_ecosystem_info",
         "description": (
             "Return exact product and license boundaries between this Apache-2.0 stateless scanner "
-            "(padam-shield-mcp), the full PADAM NOCTURNE local memory engine & Desktop Studio (PADAM License 1.0, source-available), "
+            "(padam-shield-mcp), the full PADAM NOCTURNE local memory engine & Desktop Studio (PADAM License 1.1, source-available), "
             "and hosted AIfa Memory MCP (cloud, v2.3.0)."
         ),
         "inputSchema": {
@@ -157,17 +167,32 @@ def _handle_tool_call(name: str, args: dict[str, Any]) -> dict[str, Any]:
 
 def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
     """Process one JSON-RPC 2.0 request/notification dict and return a response or None."""
+    if not isinstance(msg, dict):
+        return {
+            "jsonrpc": "2.0",
+            "id": None,
+            "error": {"code": -32600, "message": "Invalid Request"},
+        }
     msg_id = msg.get("id")
     method = msg.get("method")
     params = msg.get("params") or {}
+    if not isinstance(params, dict):
+        if msg_id is None:
+            return None
+        return {
+            "jsonrpc": "2.0",
+            "id": msg_id,
+            "error": {"code": -32602, "message": "Invalid params: object expected"},
+        }
 
     if method == "initialize":
-        req_proto = params.get("protocolVersion") or "2024-11-05"
+        asked = str(params.get("protocolVersion") or "").strip()
+        negotiated = asked if asked in SUPPORTED_PROTOCOL_VERSIONS else DEFAULT_PROTOCOL_VERSION
         return {
             "jsonrpc": "2.0",
             "id": msg_id,
             "result": {
-                "protocolVersion": req_proto,
+                "protocolVersion": negotiated,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": SERVER_INFO,
             },
@@ -209,34 +234,98 @@ def handle_message(msg: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
+def _read_bounded_bytes_line(stdin_bin: BinaryIO, limit: int = MAX_MESSAGE_BYTES) -> tuple[bytes, bool]:
+    """Читает строку до limit байт без неограниченного роста памяти; лишнее до '\n' сбрасывает."""
+    line = stdin_bin.readline(limit + 1)
+    if not line:
+        return b"", False
+    if len(line) > limit:
+        tail = line
+        while tail and not tail.endswith(b"\n"):
+            tail = stdin_bin.readline(65536)
+        return line[:limit], True
+    return line, False
+
+
+def _read_exact_bytes(stdin_bin: BinaryIO, length: int) -> bytes:
+    """Читает ровно length байт из бинарного потока, даже если поток отдаёт данные частями."""
+    chunks: list[bytes] = []
+    remaining = length
+    while remaining > 0:
+        part = stdin_bin.read(min(remaining, 65536))
+        if not part:
+            break
+        chunks.append(part)
+        remaining -= len(part)
+    return b"".join(chunks)
+
+
+def _discard_bytes(stdin_bin: BinaryIO, length: int) -> None:
+    """Пропускает лишнее тело кадра при известной длине, чтобы сохранить синхронизацию потока."""
+    remaining = length
+    while remaining > 0:
+        part = stdin_bin.read(min(remaining, 65536))
+        if not part:
+            break
+        remaining -= len(part)
+
+
+def _rpc_error_envelope(code: int, message: str) -> dict[str, Any]:
+    return {"jsonrpc": "2.0", "id": None, "error": {"code": code, "message": message}}
+
+
 def _read_framed_messages(stdin_bin: BinaryIO):
-    """Yield parsed JSON objects from either newline-delimited or Content-Length framed stdin."""
+    """Yield parsed JSON objects (or structured error envelopes) from bounded stdio frames."""
     while True:
-        line = stdin_bin.readline()
+        line, too_large = _read_bounded_bytes_line(stdin_bin)
         if not line:
             break
+        if too_large:
+            yield {"__rpc_error__": _rpc_error_envelope(-32600, f"Message exceeds {MAX_MESSAGE_BYTES} bytes")}
+            continue
         stripped = line.strip()
         if not stripped:
             continue
         if stripped.lower().startswith(b"content-length:"):
-            length = int(stripped.split(b":", 1)[1].strip())
-            while True:
-                hdr = stdin_bin.readline()
-                if not hdr or hdr in (b"\r\n", b"\n"):
+            raw_len = stripped.split(b":", 1)[1].strip()
+            for _ in range(MAX_HEADER_LINES):
+                hdr, hdr_too_large = _read_bounded_bytes_line(stdin_bin, 8192)
+                if hdr_too_large or not hdr or hdr in (b"\r\n", b"\n"):
                     break
-            payload = stdin_bin.read(length)
-            if not payload:
+            try:
+                length = int(raw_len)
+            except ValueError:
+                yield {"__rpc_error__": _rpc_error_envelope(-32600, "Invalid Content-Length header")}
+                continue
+            if length < 0:
+                yield {"__rpc_error__": _rpc_error_envelope(-32600, "Negative Content-Length header")}
+                continue
+            if length > MAX_MESSAGE_BYTES:
+                _discard_bytes(stdin_bin, length)
+                yield {"__rpc_error__": _rpc_error_envelope(-32600, f"Message exceeds {MAX_MESSAGE_BYTES} bytes")}
+                continue
+            payload = _read_exact_bytes(stdin_bin, length)
+            if len(payload) < length:
                 break
-            yield json.loads(payload.decode("utf-8"))
+            try:
+                yield json.loads(payload.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                yield {"__rpc_error__": _rpc_error_envelope(-32700, "Parse error")}
         else:
-            yield json.loads(stripped.decode("utf-8"))
+            try:
+                yield json.loads(stripped.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                yield {"__rpc_error__": _rpc_error_envelope(-32700, "Parse error")}
 
 
 def main() -> None:
     stdin_bin = sys.stdin.buffer
     stdout_bin = sys.stdout.buffer
     for msg in _read_framed_messages(stdin_bin):
-        resp = handle_message(msg)
+        if isinstance(msg, dict) and "__rpc_error__" in msg:
+            resp = msg["__rpc_error__"]
+        else:
+            resp = handle_message(msg)
         if resp is not None:
             out = (json.dumps(resp, ensure_ascii=False) + "\n").encode("utf-8")
             stdout_bin.write(out)

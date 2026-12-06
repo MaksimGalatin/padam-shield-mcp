@@ -121,3 +121,69 @@ def test_vscode_zed_windsurf_config_keys_and_sarif_output() -> None:
     zed_cfg = json.dumps({"context_servers": {"remote": {"serverUrl": "http://zed-insecure.example.com/mcp"}}})
     rep_zed = scan_mcp_config(zed_cfg)
     assert any(f["rule"] == "INSECURE_HTTP_ENDPOINT" for f in rep_zed["findings"])
+
+
+def test_license_11_negotiation_and_malformed_frame_recovery() -> None:
+    info_tool = next(t for t in TOOLS if t["name"] == "upgrade_ecosystem_info")
+    assert "PADAM License 1.1" in info_tool["description"]
+    eco = upgrade_ecosystem_info()
+    nocturne_entry = next(p for p in eco["products"] if p["name"].startswith("padam-nocturne"))
+    assert "PADAM License 1.1" in nocturne_entry["license"]
+    assert "LicenseRef-PADAM-1.1" in nocturne_entry["license"]
+    assert "1.0" not in nocturne_entry["license"]
+
+    neg_unknown = handle_message({
+        "jsonrpc": "2.0",
+        "id": 10,
+        "method": "initialize",
+        "params": {"protocolVersion": "2099-01-01"},
+    })
+    assert neg_unknown["result"]["protocolVersion"] == "2024-11-05"
+
+    neg_supported = handle_message({
+        "jsonrpc": "2.0",
+        "id": 11,
+        "method": "initialize",
+        "params": {"protocolVersion": "2025-03-26"},
+    })
+    assert neg_supported["result"]["protocolVersion"] == "2025-03-26"
+
+    repo_root = pathlib.Path(__file__).resolve().parents[1]
+    from padam_shield_mcp.server import MAX_MESSAGE_BYTES
+    over_len = MAX_MESSAGE_BYTES + 10
+    huge_payload = f"Content-Length: {over_len}\r\n\r\n".encode("ascii") + (b"x" * over_len)
+    bad_json_then_ok = (
+        b"{not-valid-json\n"
+        + b"Content-Length: bad\r\n\r\n"
+        + (json.dumps({"jsonrpc": "2.0", "id": 99, "method": "ping"}) + "\n").encode("utf-8")
+    )
+    proc = subprocess.run(
+        [sys.executable, "-m", "padam_shield_mcp"],
+        input=bad_json_then_ok,
+        capture_output=True,
+        cwd=str(repo_root),
+        timeout=10,
+        check=True,
+    )
+    replies = [json.loads(ln) for ln in proc.stdout.decode("utf-8").splitlines() if ln.strip()]
+    assert len(replies) == 3
+    assert replies[0]["error"]["code"] == -32700
+    assert replies[1]["error"]["code"] == -32600
+    assert replies[2]["id"] == 99 and replies[2]["result"] == {}
+    assert huge_payload  # маркер сверхлимитного заголовка проверяется ниже
+
+    oversized_stream = (
+        huge_payload
+        + (json.dumps({"jsonrpc": "2.0", "id": 100, "method": "ping"}) + "\n").encode("utf-8")
+    )
+    proc2 = subprocess.run(
+        [sys.executable, "-m", "padam_shield_mcp"],
+        input=oversized_stream,
+        capture_output=True,
+        cwd=str(repo_root),
+        timeout=10,
+        check=True,
+    )
+    replies2 = [json.loads(ln) for ln in proc2.stdout.decode("utf-8").splitlines() if ln.strip()]
+    assert replies2[0]["error"]["code"] == -32600
+    assert replies2[-1]["id"] == 100 and replies2[-1]["result"] == {}
