@@ -22,7 +22,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://aifa.works/shield"
 Repository = "https://github.com/MaksimGalatin/padam-shield-mcp"
-"Full Engine (PADAM License 1.0)" = "https://github.com/MaksimGalatin/padam-nocturne"
+"Full Engine (PADAM License 1.2)" = "https://github.com/MaksimGalatin/padam-nocturne"
 
 [project.scripts]
 padam-shield-mcp = "padam_shield_mcp.server:main"

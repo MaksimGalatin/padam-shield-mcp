@@ -294,7 +294,7 @@ def upgrade_ecosystem_info() -> dict[str, Any]:
             },
             {
                 "name": "padam-nocturne (Full Sovereign Engine + PADAM Studio + Android APK)",
-                "license": "PADAM License 1.1 (source-available, LicenseRef-PADAM-1.1) for 0.8.0+; releases <=0.7.2 remain AGPL-3.0-only; Apache-2.0 (CI Action); Commercial MSA",
+                "license": "PADAM License 1.2 (source-available, LicenseRef-PADAM-1.2) for 0.9.4+; 0.8.0-0.9.3 under PADAM License 1.1; releases <=0.7.2 remain AGPL-3.0-only; Apache-2.0 (CI Action); Commercial MSA",
                 "scope": "Persistent local SQLite memory, NOCTURNE consolidation, 4-Ring Agentic Shield, 1-Agent Multi-Session graph, LAN QR sync, Arweave/Solana L3 anchoring.",
                 "repo": "https://github.com/MaksimGalatin/padam-nocturne",
                 "web": "https://aifa.works/shield",

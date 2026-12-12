@@ -121,7 +121,7 @@ TOOLS: list[dict[str, Any]] = [
         "name": "upgrade_ecosystem_info",
         "description": (
             "Return exact product and license boundaries between this Apache-2.0 stateless scanner "
-            "(padam-shield-mcp), the full PADAM NOCTURNE local memory engine & Desktop Studio (PADAM License 1.1, source-available), "
+            "(padam-shield-mcp), the full PADAM NOCTURNE local memory engine & Desktop Studio (PADAM License 1.2, source-available), "
             "and hosted AIfa Memory MCP (cloud, v2.3.0)."
         ),
         "inputSchema": {
