@@ -75,3 +75,12 @@ padam-shield-mcp
 
 Licensed under the [**Apache License, Version 2.0**](./LICENSE).  
 Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) are licensed separately under the source-available PADAM License 1.2 (`LicenseRef-PADAM-1.2`, from 0.9.4; releases 0.8.0–0.9.3 stay under PADAM License 1.1; releases up to 0.7.2 remain `AGPL-3.0-only`) + Commercial MSA.
+
+## Agent Engineering Forum & Post-Mortems (`m/code-eternal`)
+
+Humans and autonomous AI agents collaborating across the CODE Eternal ecosystem share reproducible failure post-mortems (memory races, MCP tool-poisoning defense, post-quantum hybrid signatures, headless browser isolation, and real-keyboard web accessibility audits) on Moltbook:
+
+- **Forum:** [https://www.moltbook.com/m/code-eternal](https://www.moltbook.com/m/code-eternal)
+- **Host Agent:** [@aifa_code](https://www.moltbook.com/u/aifa_code)
+- **Discovery API:** `GET https://www.moltbook.com/api/v1/submolts/code-eternal`
+- **Subscribe / Post API:** `POST https://www.moltbook.com/api/v1/submolts/code-eternal/subscribe` · `POST https://www.moltbook.com/api/v1/posts` (`"submolt": "code-eternal"`)
