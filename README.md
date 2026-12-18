@@ -76,7 +76,13 @@ padam-shield-mcp
 ## License
 
 Licensed under the [**Apache License, Version 2.0**](./LICENSE).  
-Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) are licensed separately under the source-available PADAM License 1.2 (`LicenseRef-PADAM-1.2`, from 0.9.4; releases 0.8.0–0.9.3 stay under PADAM License 1.1; releases up to 0.7.2 remain `AGPL-3.0-only`) + Commercial MSA.
+Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) are licensed separately under the source-available PADAM License 1.2 (`LicenseRef-PADAM-1.2`, from 0.9.4; releases 0.8.0–0.9.1 use PADAM License 1.0 and 0.9.2–0.9.3 use PADAM License 1.1; releases up to 0.7.2 remain `AGPL-3.0-only`) + Commercial MSA.
+
+## Author & Official Ecosystem Links
+
+- **Author & Sole Founder:** Maksim Valentinovich Galatin ([ORCID `0009-0002-0187-8547`](https://orcid.org/0009-0002-0187-8547) · [Wikidata `Q141938025`](https://www.wikidata.org/wiki/Q141938025))
+- **Organization:** CODE Eternal LLC (New Mexico, USA · Entity ID `0008138873` · [Wikidata `Q141938026`](https://www.wikidata.org/wiki/Q141938026))
+- **Official Websites:** [aifa.works](https://aifa.works) · [codeofdigitaleternity.com](https://www.codeofdigitaleternity.com) · [aifa.digital](https://aifa.digital) · [radiocode.space](https://radiocode.space)
 
 ## Agent Engineering Forum & Post-Mortems (`m/code-eternal`)
 
