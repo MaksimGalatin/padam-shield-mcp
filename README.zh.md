@@ -4,6 +4,8 @@
 
 **语言版本：** [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · **中文**
 
+> ⭐ **如果 PADAM Shield Lite 帮助保护了你的智能体，请[为本仓库点亮星标](https://github.com/MaksimGalatin/padam-shield-mcp/stargazers)**：这样其他团队也能找到它。
+
 **`padam-shield-mcp`** 是由 **CODE Eternal LLC**（美国新墨西哥州 `#0008138873`）推出的零外部依赖 **`Apache-2.0`** 安全扫描网关，专为 **Docker Desktop MCP Toolkit** 与企业 CI/CD 环境设计：
 
 - `scan_mcp_config`：检测 `mcp.json` 明文密钥、`http://` 明文端点、`npx -y` 未固定版本及工具投毒标记；

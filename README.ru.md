@@ -4,6 +4,8 @@
 
 **Языки:** [English](README.md) · **Русский** · [Español](README.es.md) · [中文](README.zh.md)
 
+> ⭐ **Если PADAM Shield Lite помогает защитить ваших агентов, пожалуйста, [поставьте звезду репозиторию](https://github.com/MaksimGalatin/padam-shield-mcp/stargazers)**: так его находят другие команды.
+
 **`padam-shield-mcp`** — это лёгкий независимый входной MCP-шлюз под лицензией **`Apache-2.0`**, созданный специально для каталога **Docker Desktop MCP Toolkit**, закрытых корпоративных песочниц и CI-конвейеров.
 
 - **0 внешних зависимостей** (чистый Python 3.12 stdlib и компактный непривилегированный `Dockerfile`).

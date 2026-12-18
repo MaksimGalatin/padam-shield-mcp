@@ -15,6 +15,8 @@
 
 **Languages:** **English** · [Русский](README.ru.md) · [Español](README.es.md) · [中文](README.zh.md)
 
+> ⭐ **If PADAM Shield Lite helps keep your agents safe, please [star this repo](https://github.com/MaksimGalatin/padam-shield-mcp/stargazers)**: stars help other teams find it.
+
 **`padam-shield-mcp`** is the zero-dependency, **Apache-2.0** security gateway designed for **Docker Desktop MCP Toolkit**, CI/CD sandboxes, and teams that need fast, stateless inspection before adopting full persistent agent memory.
 
 - **0 external Python dependencies** (pure Python stdlib + tiny rootless `Dockerfile`).
