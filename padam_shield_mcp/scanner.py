@@ -8,6 +8,23 @@ from dataclasses import asdict, dataclass
 from typing import Any
 from urllib.parse import urlparse
 
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, val in pairs:
+        if key in obj:
+            raise ValueError(f"Duplicate JSON key: {key!r}")
+        obj[key] = val
+    return obj
+
+
+def _reject_nonfinite(token: str) -> Any:
+    raise ValueError(f"Non-finite JSON constant: {token!r}")
+
+
+def _decode_json(raw: str) -> Any:
+    return json.loads(raw, object_pairs_hook=_reject_duplicate_keys, parse_constant=_reject_nonfinite)
+
 VERSION = "0.1.2"
 
 INVISIBLE_CODEPOINTS = (
@@ -177,13 +194,14 @@ def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
     """Audit an mcp.json / Claude / Cursor / VS Code / Zed configuration JSON string without executing anything."""
     findings: list[Finding] = []
     try:
-        parsed = json.loads(config_json)
-    except json.JSONDecodeError as exc:
+        parsed = _decode_json(config_json)
+    except (json.JSONDecodeError, ValueError) as exc:
+        msg = exc.msg if isinstance(exc, json.JSONDecodeError) else str(exc)
         findings.append(Finding(
             rule="INVALID_JSON",
             severity="HIGH",
             location="root",
-            detail=f"Malformed JSON configuration: {exc.msg}",
+            detail=f"Malformed JSON configuration: {msg}",
             remediation="Provide a valid JSON object matching mcpServers / servers schema.",
         ))
         rep = _build_report("mcp_config", findings)

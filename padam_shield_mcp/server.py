@@ -8,6 +8,7 @@ from typing import Any, BinaryIO
 
 from .scanner import (
     VERSION,
+    _decode_json,
     scan_mcp_config,
     scan_prompt_text,
     scan_web_snippet,
@@ -308,13 +309,13 @@ def _read_framed_messages(stdin_bin: BinaryIO):
             if len(payload) < length:
                 break
             try:
-                yield json.loads(payload.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
+                yield _decode_json(payload.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
                 yield {"__rpc_error__": _rpc_error_envelope(-32700, "Parse error")}
         else:
             try:
-                yield json.loads(stripped.decode("utf-8"))
-            except (UnicodeDecodeError, json.JSONDecodeError):
+                yield _decode_json(stripped.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError):
                 yield {"__rpc_error__": _rpc_error_envelope(-32700, "Parse error")}
 
 
