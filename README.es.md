@@ -13,4 +13,6 @@
 - `scan_web_snippet`: comprobación **PCI DSS 4.0.1 SRI** en etiquetas `<script>`.
 - `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (Licencia PADAM 1.2, código visible, desde 0.9.4; 0.8.0–0.9.1 bajo Licencia PADAM 1.0 y 0.9.2–0.9.3 bajo Licencia PADAM 1.1; hasta 0.7.2 `AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
 
+Cada informe indica qué se revisó de verdad: `status` y `coverage`. Si no había nada que revisar, no hay puntuación ni nota.
+
 Licencia: [`LICENSE` (Apache-2.0)](./LICENSE) · Escáner web gratuito: [`https://aifa.works/shield`](https://aifa.works/shield).

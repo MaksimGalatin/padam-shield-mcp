@@ -19,4 +19,6 @@
 3. `scan_web_snippet` — проверка HTML/`<script>` на отсутствие криптографического SRI (`PCI DSS 4.0.1 Req 6.4.3 / 11.6.1`).
 4. `upgrade_ecosystem_info` — точная карта перехода на полный [`PADAM NOCTURNE`](https://github.com/MaksimGalatin/padam-nocturne) (Лицензия PADAM 1.2 с версии 0.9.4; 0.8.0–0.9.1 — Лицензия PADAM 1.0, 0.9.2–0.9.3 — Лицензия PADAM 1.1) или облачный [`AIfa Memory MCP`](https://aifa.works/mcp) (`v2.3.0`, 20 инструментов).
 
+Каждый отчёт говорит, что проверено на самом деле: поля `status` и `coverage`. Если проверять было нечего, оценки нет.
+
 Подробности и бесплатный браузерный сканер: [`https://aifa.works/shield`](https://aifa.works/shield) · Лицензия: [`LICENSE` (Apache-2.0)](./LICENSE).

@@ -34,6 +34,8 @@
 | `scan_web_snippet` | Audits HTML / third-party `<script>` tags | Missing cryptographic SRI (`integrity="sha384-..."` for **PCI DSS 4.0.1 Req 6.4.3 / 11.6.1**), plaintext `http://` scripts |
 | `upgrade_ecosystem_info` | Explains capabilities & exact licensing across CODE Eternal servers | Boundaries between Apache-2.0 Lite, the PADAM License 1.2 Full Engine, and MIT/Hosted Cloud MCP |
 
+Every report says what was really checked: `status` and `coverage`. If there was nothing to check, there is no score and no grade.
+
 ---
 
 ## Ecosystem Matrix (Choose Your Exact Layer)

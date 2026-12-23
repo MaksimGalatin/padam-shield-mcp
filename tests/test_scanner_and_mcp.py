@@ -187,3 +187,24 @@ def test_license_11_negotiation_and_malformed_frame_recovery() -> None:
     replies2 = [json.loads(ln) for ln in proc2.stdout.decode("utf-8").splitlines() if ln.strip()]
     assert replies2[0]["error"]["code"] == -32600
     assert replies2[-1]["id"] == 100 and replies2[-1]["result"] == {}
+
+
+def test_nothing_checked_never_gets_a_grade() -> None:
+    """Пустой или неразборчивый ввод раньше получал A+ и 100."""
+    for rep in (scan_prompt_text("   "), scan_web_snippet(""), scan_web_snippet("<p>hello</p>")):
+        assert rep["status"] == "no_coverage" and rep["score"] is None and rep["grade"] is None and rep["coverage"]["checked"] == 0
+    for raw in ("[]", "{}", "42", '"text"', '{"mcpServers": []}', '{"mcpServers": {}}', '{"mcpServers": {"a": "x"}}',
+                '{"servers": {"a": {}}}', '{"name": "not a config"}', '{"mcpServers": {"a": {"url": 5}}}'):
+        rep = scan_mcp_config(raw, sarif=True)
+        assert rep["status"] == "findings_only" and rep["coverage"]["checked"] == 0 and rep["grade"] != "A+", raw
+        assert rep["sarif"]["runs"][0]["results"], raw
+    assert scan_mcp_config("{broken")["status"] == "invalid_input"
+
+
+def test_coverage_counts_only_what_was_read() -> None:
+    rep = scan_mcp_config(json.dumps({"mcpServers": {"ok": {"command": "node", "args": ["a.js"]}, "odd": 7}}))
+    assert rep["coverage"] == {"checked": 1, "unit": "servers"} and rep["status"] == "checked"
+    assert [f["rule"] for f in rep["findings"]] == ["UNREADABLE_SERVER_ENTRY"]
+    assert scan_mcp_config(json.dumps({"ok": {"command": "node"}}))["grade"] == "A+"     # запись без обёртки по-прежнему читается
+    clean = scan_prompt_text("A normal paragraph.")
+    assert clean["grade"] == "A+" and clean["coverage"]["checked"] == 19

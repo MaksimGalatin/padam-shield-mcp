@@ -134,9 +134,14 @@ def _score_and_grade(findings: list[Finding]) -> tuple[int, str]:
     return score, grade
 
 
-def _build_report(target: str, findings: list[Finding]) -> dict[str, Any]:
-    score, grade = _score_and_grade(findings)
+def _build_report(target: str, findings: list[Finding], checked: int, unit: str) -> dict[str, Any]:
+    """checked — сколько единиц действительно проверено. Проверять было нечего — оценки нет: раньше пустой или
+    неразборчивый ввод получал A+ и 100, то есть «безопасно» там, где никто ничего не смотрел."""
+    status = "checked" if checked > 0 else ("findings_only" if findings else "no_coverage")
+    score, grade = _score_and_grade(findings) if checked > 0 or findings else (None, None)
     return {
+        "status": status,
+        "coverage": {"checked": checked, "unit": unit},
         "scanner": "padam-shield-mcp",
         "version": VERSION,
         "license": "Apache-2.0",
@@ -184,10 +189,14 @@ def _extract_server_map(parsed: Any) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         return {}
     for key in ("mcpServers", "servers", "context_servers"):
-        candidate = parsed.get(key)
-        if isinstance(candidate, dict):
-            return candidate
-    return parsed
+        if key in parsed:
+            return parsed[key] if isinstance(parsed[key], dict) else {}
+    # Без обёртки: сам объект — это серверы, если хоть одна запись на сервер похожа.
+    return parsed if any(isinstance(v, dict) and _looks_like_server(v) for v in parsed.values()) else {}
+
+
+def _looks_like_server(cfg: dict[str, Any]) -> bool:
+    return any(isinstance(cfg.get(k), str) and cfg[k].strip() for k in ("url", "serverUrl", "httpUrl", "command"))
 
 
 def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
@@ -204,7 +213,8 @@ def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
             detail=f"Malformed JSON configuration: {msg}",
             remediation="Provide a valid JSON object matching mcpServers / servers schema.",
         ))
-        rep = _build_report("mcp_config", findings)
+        rep = _build_report("mcp_config", findings, 0, "servers")
+        rep["status"] = "invalid_input"
         if sarif:
             rep["sarif"] = to_sarif(rep)
         return rep
@@ -215,9 +225,26 @@ def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
 
     servers = _extract_server_map(parsed)
 
+    if not servers:
+        findings.append(Finding(
+            rule="NO_SERVERS_FOUND",
+            severity="MEDIUM",
+            location="root",
+            detail="No MCP server entries were found, so nothing about servers was checked.",
+            remediation="Pass a JSON object with mcpServers, servers or context_servers.",
+        ))
+    checked = 0
     for srv_name, srv_cfg in servers.items():
-        if not isinstance(srv_cfg, dict):
+        if not isinstance(srv_cfg, dict) or not _looks_like_server(srv_cfg):
+            findings.append(Finding(
+                rule="UNREADABLE_SERVER_ENTRY",
+                severity="MEDIUM",
+                location=f"mcpServers.{srv_name}",
+                detail="This entry has neither a url nor a command, so it was not checked.",
+                remediation="Give the server a url or a command, or remove the entry.",
+            ))
             continue
+        checked += 1
         url = srv_cfg.get("url") or srv_cfg.get("serverUrl") or srv_cfg.get("httpUrl")
         if isinstance(url, str) and url.strip():
             parsed_url = urlparse(url.strip())
@@ -243,7 +270,7 @@ def scan_mcp_config(config_json: str, *, sarif: bool = False) -> dict[str, Any]:
                     remediation="Pin exact package@version to reduce supply-chain rug-pull risk.",
                 ))
 
-    rep = _build_report("mcp_config", findings)
+    rep = _build_report("mcp_config", findings, checked, "servers")
     if sarif:
         rep["sarif"] = to_sarif(rep)
     return rep
@@ -255,7 +282,7 @@ def scan_prompt_text(text: str, source_label: str = "external_text") -> dict[str
     findings.extend(_detect_invisible_unicode(text, source_label))
     findings.extend(_detect_injections(text, source_label))
     findings.extend(_detect_secrets(text, source_label))
-    return _build_report(source_label, findings)
+    return _build_report(source_label, findings, len(text.strip()), "characters")
 
 
 def scan_web_snippet(html_snippet: str, *, sarif: bool = False) -> dict[str, Any]:
@@ -263,7 +290,9 @@ def scan_web_snippet(html_snippet: str, *, sarif: bool = False) -> dict[str, Any
     findings: list[Finding] = []
     findings.extend(_detect_secrets(html_snippet, "html_snippet"))
 
+    scripts = 0
     for idx, match in enumerate(SCRIPT_SRC_RE.finditer(html_snippet), start=1):
+        scripts += 1
         attrs_raw = match.group(1) or ""
         attrs: dict[str, str] = {}
         for a in ATTR_RE.finditer(attrs_raw):
@@ -292,7 +321,8 @@ def scan_web_snippet(html_snippet: str, *, sarif: bool = False) -> dict[str, Any
                 remediation="Add cryptographic SRI integrity and crossorigin='anonymous' (PCI DSS 4.0.1 Req 6.4.3).",
             ))
 
-    rep = _build_report("web_snippet", findings)
+    # Страница без единого <script> проверена на ключи, но оценку за защиту скриптов ей ставить не за что.
+    rep = _build_report("web_snippet", findings, scripts, "script tags")
     if sarif:
         rep["sarif"] = to_sarif(rep)
     return rep
