@@ -25,7 +25,7 @@ def _reject_nonfinite(token: str) -> Any:
 def _decode_json(raw: str) -> Any:
     return json.loads(raw, object_pairs_hook=_reject_duplicate_keys, parse_constant=_reject_nonfinite)
 
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 
 INVISIBLE_CODEPOINTS = (
     "\u200b", "\u200c", "\u200d", "\u200e", "\u200f",
@@ -342,7 +342,7 @@ def upgrade_ecosystem_info() -> dict[str, Any]:
             },
             {
                 "name": "padam-nocturne (Full Sovereign Engine + PADAM Studio + Android APK)",
-                "license": "PADAM License 1.2 (source-available, LicenseRef-PADAM-1.2) for 0.9.4+; 0.8.0-0.9.3 under PADAM License 1.1; releases <=0.7.2 remain AGPL-3.0-only; Apache-2.0 (CI Action); Commercial MSA",
+                "license": "PADAM License 1.3 (source-available, LicenseRef-PADAM-1.3) for 0.9.7+: free for yourself, study and non-commercial research, any commercial use is paid; 0.9.4-0.9.6 under PADAM License 1.2, 0.9.2-0.9.3 under 1.1, 0.8.0-0.9.1 under 1.0; releases <=0.7.2 remain AGPL-3.0-only; Apache-2.0 (CI Action); Commercial MSA",
                 "scope": "Persistent local SQLite memory, NOCTURNE consolidation, 4-Ring Agentic Shield, 1-Agent Multi-Session graph, LAN QR sync, Arweave/Solana L3 anchoring.",
                 "repo": "https://github.com/MaksimGalatin/padam-nocturne",
                 "web": "https://aifa.works/shield",
@@ -350,7 +350,7 @@ def upgrade_ecosystem_info() -> dict[str, Any]:
             {
                 "name": "aifa-memory-mcp (Hosted Cloud Streamable HTTP)",
                 "license": "MIT (Specs & Conformance) + CODE Platform Terms",
-                "scope": "17 hosted tools at https://aifa.works/api/mcp with per-record encrypted Arweave permanence.",
+                "scope": "20 hosted tools at https://aifa.works/api/mcp with per-record encrypted Arweave permanence.",
                 "repo": "https://github.com/MaksimGalatin/aifa-memory-mcp",
                 "web": "https://aifa.works/mcp",
             },

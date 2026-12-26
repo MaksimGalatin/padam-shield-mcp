@@ -3,7 +3,7 @@
   "name": "io.github.MaksimGalatin/padam-shield-mcp",
   "title": "PADAM Shield Lite",
   "description": "Stateless MCP security scanner: risky mcp.json configs, prompt injection, PCI DSS 4.0.1 SRI",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "repository": {
     "url": "https://github.com/MaksimGalatin/padam-shield-mcp",
     "source": "github"
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "padam-shield-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

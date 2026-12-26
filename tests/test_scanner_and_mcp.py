@@ -125,12 +125,12 @@ def test_vscode_zed_windsurf_config_keys_and_sarif_output() -> None:
 
 def test_license_11_negotiation_and_malformed_frame_recovery() -> None:
     info_tool = next(t for t in TOOLS if t["name"] == "upgrade_ecosystem_info")
-    assert "PADAM License 1.2" in info_tool["description"]
+    assert "PADAM License 1.3" in info_tool["description"]
     eco = upgrade_ecosystem_info()
     nocturne_entry = next(p for p in eco["products"] if p["name"].startswith("padam-nocturne"))
-    assert "PADAM License 1.2" in nocturne_entry["license"]
-    assert "LicenseRef-PADAM-1.2" in nocturne_entry["license"]
-    assert "1.0" not in nocturne_entry["license"]
+    assert "PADAM License 1.3" in nocturne_entry["license"]
+    assert "LicenseRef-PADAM-1.3" in nocturne_entry["license"]
+    assert "any commercial use is paid" in nocturne_entry["license"]
 
     neg_unknown = handle_message({
         "jsonrpc": "2.0",

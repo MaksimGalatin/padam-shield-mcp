@@ -11,7 +11,7 @@
 - `scan_mcp_config`: auditoría estática de `mcp.json` (claves expuestas, `<IMPORTANT>`, `http://` inseguro, Unicode oculto).
 - `scan_prompt_text`: detección de inyecciones y caracteres Bidi/`U+E00xx`.
 - `scan_web_snippet`: comprobación **PCI DSS 4.0.1 SRI** en etiquetas `<script>`.
-- `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (Licencia PADAM 1.2, código visible, desde 0.9.4; 0.8.0–0.9.1 bajo Licencia PADAM 1.0 y 0.9.2–0.9.3 bajo Licencia PADAM 1.1; hasta 0.7.2 `AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
+- `upgrade_ecosystem_info`: guía de transición hacia el motor completo [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) (Licencia PADAM 1.3, código visible, desde 0.9.7: gratis para uso propio, estudio e investigación no comercial; cualquier uso comercial es de pago; 0.9.4–0.9.6 bajo Licencia PADAM 1.2, 0.9.2–0.9.3 bajo 1.1, 0.8.0–0.9.1 bajo 1.0; hasta 0.7.2 `AGPL-3.0-only` + Commercial MSA) y [`aifa-memory-mcp`](https://aifa.works/mcp) (`MIT` / nube).
 
 Cada informe indica qué se revisó de verdad: `status` y `coverage`. Si no había nada que revisar, no hay puntuación ni nota.
 

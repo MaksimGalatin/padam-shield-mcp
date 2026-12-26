@@ -11,7 +11,7 @@
 - `scan_mcp_config`：检测 `mcp.json` 明文密钥、`http://` 明文端点、`npx -y` 未固定版本及工具投毒标记；
 - `scan_prompt_text`：检测不可见 Unicode 标签（`U+E00xx`）、Bidi 字符与提示词注入；
 - `scan_web_snippet`：按 **PCI DSS 4.0.1 Req 6.4.3 / 11.6.1** 检查第三方脚本缺失的 SRI 哈希；
-- `upgrade_ecosystem_info`：说明如何升级至完整本地记忆引擎 [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne)（PADAM 许可证 1.2，源码可见，自 0.9.4 起；0.8.0–0.9.1 适用 PADAM 许可证 1.0，0.9.2–0.9.3 适用 PADAM 许可证 1.1；0.7.2 及更早版本仍为 `AGPL-3.0-only`；+ Commercial MSA）与云端 [`aifa-memory-mcp`](https://aifa.works/mcp)。
+- `upgrade_ecosystem_info`：说明如何升级至完整本地记忆引擎 [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne)（PADAM 许可证 1.3，源码可见，自 0.9.7 起：个人使用、学习和非商业研究免费，任何商业用途均须付费；0.9.4–0.9.6 适用许可证 1.2，0.9.2–0.9.3 适用 1.1，0.8.0–0.9.1 适用 1.0；0.7.2 及更早版本仍为 `AGPL-3.0-only`；+ Commercial MSA）与云端 [`aifa-memory-mcp`](https://aifa.works/mcp)。
 
 每份报告都会说明实际检查了什么：`status` 和 `coverage`。如果没有可检查的内容，就不给分数和评级。
 
