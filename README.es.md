@@ -4,7 +4,7 @@
 
 **Idiomas:** [English](README.md) · [Русский](README.ru.md) · **Español** · [中文](README.zh.md)
 
-> ⭐ **Si PADAM Shield Lite ayuda a proteger a tus agentes, por favor [dale una estrella al repositorio](https://github.com/MaksimGalatin/padam-shield-mcp/stargazers)**: así otros equipos lo encuentran.
+> ⭐ **Si PADAM Shield Lite ayuda a proteger a tus agentes, por favor [dale una estrella al repositorio](https://github.com/MaksimGalatin/padam-shield-mcp)**: así otros equipos lo encuentran.
 
 **`padam-shield-mcp`** es la puerta de entrada ligera bajo licencia **`Apache-2.0`** para **Docker Desktop MCP Toolkit** y pipelines corporativos de **CODE Eternal LLC** (Nuevo México, `#0008138873`):
 
