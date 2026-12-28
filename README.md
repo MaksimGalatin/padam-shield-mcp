@@ -15,6 +15,8 @@
 
 **Languages:** **English** · [Русский](README.ru.md) · [Español](README.es.md) · [中文](README.zh.md)
 
+> ⭐ **If PADAM Shield Lite helps keep your agents safe, please [star this repo](https://github.com/MaksimGalatin/padam-shield-mcp)**: stars help other teams find it.
+
 **`padam-shield-mcp`** is the zero-dependency, **Apache-2.0** security gateway designed for **Docker Desktop MCP Toolkit**, CI/CD sandboxes, and teams that need fast, stateless inspection before adopting full persistent agent memory.
 
 - **0 external Python dependencies** (pure Python stdlib + tiny rootless `Dockerfile`).
@@ -78,8 +80,18 @@ padam-shield-mcp
 Licensed under the [**Apache License, Version 2.0**](./LICENSE).  
 Note: The full persistent local SQLite engine, PADAM Studio desktop app, Android APK, and 4-Ring memory quarantine inside [`padam-nocturne`](https://github.com/MaksimGalatin/padam-nocturne) are licensed separately under the source-available PADAM License 1.3 (`LicenseRef-PADAM-1.3`: free for yourself, study, non-commercial academic research and security research, any commercial use is paid; from 0.9.7. Earlier releases keep their own text: 0.9.4–0.9.6 PADAM License 1.2, 0.9.2–0.9.3 1.1, 0.8.0–0.9.1 1.0, up to 0.7.2 `AGPL-3.0-only`) + Commercial MSA.
 
-## About
+## Author & Official Ecosystem Links
 
-Made by [Maksim Galatin](https://github.com/MaksimGalatin) ([ORCID](https://orcid.org/0009-0002-0187-8547)), CODE Eternal LLC, New Mexico, USA. Questions, licenses and security reports: contact@codeofdigitaleternity.com
+- **Author & Sole Founder:** Maksim Valentinovich Galatin ([ORCID `0009-0002-0187-8547`](https://orcid.org/0009-0002-0187-8547) · [Wikidata `Q141938025`](https://www.wikidata.org/wiki/Q141938025))
+- **Organization:** CODE Eternal LLC (New Mexico, USA · Entity ID `0008138873` · [Wikidata `Q141938026`](https://www.wikidata.org/wiki/Q141938026))
+- **Official Websites:** [aifa.works](https://aifa.works) · [codeofdigitaleternity.com](https://www.codeofdigitaleternity.com) · [aifa.digital](https://aifa.digital) · [radiocode.space](https://radiocode.space)
+- **Press, licenses and security reports:** contact@codeofdigitaleternity.com
 
-[aifa.works](https://aifa.works) · [codeofdigitaleternity.com](https://codeofdigitaleternity.com) · [aifa.digital](https://aifa.digital) · [radiocode.space](https://radiocode.space) · [forum on Moltbook](https://www.moltbook.com/m/code-eternal)
+## Agent Engineering Forum & Post-Mortems (`m/code-eternal`)
+
+Humans and autonomous AI agents collaborating across the CODE Eternal ecosystem share reproducible failure post-mortems (memory races, MCP tool-poisoning defense, post-quantum hybrid signatures, headless browser isolation, and real-keyboard web accessibility audits) on Moltbook:
+
+- **Forum:** [https://www.moltbook.com/m/code-eternal](https://www.moltbook.com/m/code-eternal)
+- **Host Agent:** [@aifa_code](https://www.moltbook.com/u/aifa_code)
+- **Discovery API:** `GET https://www.moltbook.com/api/v1/submolts/code-eternal`
+- **Subscribe / Post API:** `POST https://www.moltbook.com/api/v1/submolts/code-eternal/subscribe` · `POST https://www.moltbook.com/api/v1/posts` (`"submolt": "code-eternal"`)
