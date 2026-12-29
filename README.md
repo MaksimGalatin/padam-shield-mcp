@@ -9,6 +9,7 @@
 ### Lightweight, Stateless, Container-First MCP & Prompt Security Scanner (`Apache-2.0`)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-14B8A6?style=flat-square)](./LICENSE)
+[![MaksimGalatin/padam-shield-mcp MCP server](https://glama.ai/mcp/servers/MaksimGalatin/padam-shield-mcp/badges/score.svg)](https://glama.ai/mcp/servers/MaksimGalatin/padam-shield-mcp)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square)](./pyproject.toml)
 [![MCP: stdio · 4 tools](https://img.shields.io/badge/MCP-stdio%20%C2%B7%204%20tools-0EA5E9?style=flat-square)](./padam_shield_mcp/server.py)
 [![Org](https://img.shields.io/badge/org-CodeOfDigitalEternity-1E293B?style=flat-square)](https://github.com/CodeOfDigitalEternity)
